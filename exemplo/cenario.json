@@ -1,0 +1,18 @@
+{
+  "nome": "Webhook de cobrança instável",
+  "politica": {
+    "maxTentativas": 6,
+    "esperaBaseMs": 250,
+    "multiplicador": 2,
+    "tetoMs": 4000,
+    "jitterFracao": 0.4,
+    "seed": 677,
+    "breaker": { "limiarFalhas": 3, "cooldownMs": 3000 }
+  },
+  "resultados": [
+    { "resultado": "falha", "codigo": 503, "mensagem": "gateway fora do ar (token=exemplo-segredo)", "duracaoMs": 160 },
+    { "resultado": "falha", "codigo": "ECONNRESET", "mensagem": "conexão resetada pelo par", "duracaoMs": 110 },
+    { "resultado": "falha", "codigo": 429, "mensagem": "rate limit: tente mais tarde", "duracaoMs": 80 },
+    { "resultado": "sucesso", "codigo": 200, "mensagem": "webhook entregue", "duracaoMs": 190 }
+  ]
+}
