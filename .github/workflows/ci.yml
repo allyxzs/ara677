@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testes
+        run: |
+          chmod +x bin/ara677
+          ./bin/ara677 --version
+          node --test tests/*.test.ts
+      - name: Demonstração determinística
+        run: ./bin/ara677 demo
+      - name: Gráfico determinístico
+        run: |
+          ./bin/ara677 grafico > /tmp/ara677-grafico.svg
+          diff assets/grafico.svg /tmp/ara677-grafico.svg
+      - name: Comando principal no exemplo
+        run: ./bin/ara677 simular exemplo/cenario.json
